@@ -1,0 +1,25 @@
+name: Run bash scripts
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  run-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make scripts executable
+        run: chmod +x scripts/*.sh
+
+      - name: Run languages script
+        run: ./scripts/langues.sh
+
+      - name: Run age script (input = 30)
+        run: echo 30 | ./scripts/age.sh
+
+      - name: Run boucle script (input = 15)
+        run: echo 15 | ./scripts/boucle.sh
